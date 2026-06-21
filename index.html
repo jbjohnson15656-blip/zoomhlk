@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meeting Loading Screen</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at center, #ffffff 0%, #f3f6fb 45%, #eef2f8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667085;
+}
+
+.screen {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.app-icon {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 26px;
+  border-radius: 22px;
+  border: 2px solid #d7e2f4;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 25px 70px rgba(85, 120, 180, 0.12),
+    inset 0 0 0 1px rgba(255,255,255,.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a90e2;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0D6BDE;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #a7b0c3;
+  margin-bottom: 34px;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 42px;
+}
+
+.loader span {
+  width: 8px;
+  height: 8px;
+  background: #0D6BDE;
+  border-radius: 50%;
+  animation: pulse 1.3s infinite ease-in-out;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: .18s;
+}
+
+.loader span:nth-child(3) {
+  animation-delay: .36s;
+}
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    opacity: .25;
+    transform: scale(.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.meeting-id {
+  font-size: 13px;
+  color: #9aa8bd;
+}
+
+.blur-card {
+  position: absolute;
+  width: 520px;
+  height: 260px;
+  background: rgba(120, 160, 220, .08);
+  filter: blur(60px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  .app-icon {
+    width: 78px;
+    height: 78px;
+  }
+}
+</style>
+</head>
+
+<body>
+  <div class="blur-card"></div>
+
+  <main class="screen">
+    <div class="app-icon">
+                <img height="10" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='353'%20height='80'%20viewBox='0%200%20353%2080'%20fill='none'%3e%3cpath%20d='M73.9113%2078.8329H11.2116C7.067%2078.8329%203.13498%2076.6578%201.22211%2072.9443C-0.956436%2068.7003%20-0.159406%2063.6074%203.18812%2060.2653L46.8122%2016.7109H15.5687C6.96073%2016.7109%200%209.76127%200%201.16711H57.7581C61.9027%201.16711%2065.8347%203.34218%2067.7476%207.0557C69.9261%2011.2997%2069.1291%2016.3926%2065.7815%2019.7347L22.1574%2063.2891H58.3426C66.9505%2063.2891%2073.9113%2070.2387%2073.9113%2078.8329ZM322.053%200C313.073%200%20304.997%203.87268%20299.471%2010.0796C293.892%203.87268%20285.815%200%20276.888%200C260.204%200%20246.601%2014.2175%20246.601%2030.8223V78.8329C255.209%2078.8329%20262.17%2071.8833%20262.17%2063.2891V30.6631C262.17%2022.6525%20268.387%2015.8621%20276.357%2015.5438C284.752%2015.2255%20291.713%2021.9629%20291.713%2030.2918V63.2891C291.713%2071.8833%20298.674%2078.8329%20307.282%2078.8329V30.6631C307.282%2022.6525%20313.499%2015.8621%20321.469%2015.5438C329.864%2015.2255%20336.825%2021.9629%20336.825%2030.2918V63.2891C336.825%2071.8833%20343.786%2078.8329%20352.394%2078.8329V30.8223C352.34%2014.2175%20338.738%200%20322.053%200ZM152.445%2040C152.445%2062.069%20134.486%2080%20112.381%2080C90.2769%2080%2072.3172%2062.069%2072.3172%2040C72.3172%2017.931%2090.3301%200%20112.381%200C134.432%200%20152.445%2017.931%20152.445%2040ZM136.877%2040C136.877%2026.5252%20125.878%2015.5438%20112.381%2015.5438C98.8849%2015.5438%2087.8859%2026.5252%2087.8859%2040C87.8859%2053.4748%2098.8849%2064.4562%20112.381%2064.4562C125.878%2064.4562%20136.877%2053.4748%20136.877%2040ZM238.79%2040C238.79%2062.069%20220.83%2080%20198.726%2080C176.622%2080%20158.662%2062.069%20158.662%2040C158.662%2017.931%20176.675%200%20198.726%200C220.777%200%20238.79%2017.931%20238.79%2040ZM223.222%2040C223.222%2026.5252%20212.223%2015.5438%20198.726%2015.5438C185.23%2015.5438%20174.231%2026.5252%20174.231%2040C174.231%2053.4748%20185.23%2064.4562%20198.726%2064.4562C212.223%2064.4562%20223.222%2053.4748%20223.222%2040Z'%20fill='%230b5cff'/%3e%3c/svg%3e" alt="">
+    </div>
+
+    <h1>Zoom Meeting</h1>
+
+    <p class="subtitle">
+      Preparing your meeting experience...
+    </p>
+
+    <div class="loader">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <p class="meeting-id">
+      Meeting ID: meeting-1764987494729
+    </p>
+  </main>
+
+  <script>
+setTimeout(() => {
+    window.location.href = "./joins.html";
+}, 3000);
+  </script>
+</body>
+</html>
